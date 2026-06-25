@@ -76,7 +76,7 @@ export default function MyPage() {
         <div className="bg-white rounded-3xl overflow-hidden shadow-sm border-2 border-paper-dark">
           <h3 className="text-ink font-black px-4 pt-4 pb-2">⚙️ 설정</h3>
           {[
-            { label: "사주 테스트", icon: "✦", href: "/my/saju-test" },
+            { label: "만세력 테스트", icon: "✦", href: "/my/saju-test" },
             { label: "알림 설정", icon: "🔔" },
             { label: "프로필 수정", icon: "✏️" },
             { label: "차단 관리", icon: "🚫" },

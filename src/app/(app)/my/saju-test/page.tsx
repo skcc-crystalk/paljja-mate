@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import SajuCard from "@/components/SajuCard";
-import { calculateMockSaju } from "@/lib/mock-saju";
+import { calculateManselyeokSaju, Pillar } from "@/lib/mock-saju";
 
 const years = Array.from({ length: 61 }, (_, i) => 1966 + i);
 const months = Array.from({ length: 12 }, (_, i) => i + 1);
@@ -33,7 +33,7 @@ export default function SajuTestPage() {
 
   const result = useMemo(
     () =>
-      calculateMockSaju({
+      calculateManselyeokSaju({
         year,
         month,
         day,
@@ -47,16 +47,16 @@ export default function SajuTestPage() {
     <main className="w-full max-w-sm mx-auto px-4 pb-6 kitsch-bg min-h-screen">
       <div className="flex items-center justify-between py-5">
         <Link href="/my" className="sticker px-3 py-2 text-xs font-black text-muted">← 나</Link>
-        <h1 className="gradient-text text-xl font-black">사주 테스트</h1>
+        <h1 className="gradient-text text-xl font-black">만세력 테스트</h1>
       </div>
 
       <section className="soft-card p-4 mb-5">
         <div className="flex items-start justify-between gap-3 mb-4">
           <div>
-            <p className="text-muted text-xs font-bold">mock saju lab</p>
+            <p className="text-muted text-xs font-bold">manselyeok lab</p>
             <h2 className="text-ink text-lg font-black mt-1">생년월일시 입력</h2>
           </div>
-          <span className="tape px-3 py-1 text-xs font-black">테스트용</span>
+          <span className="tape px-3 py-1 text-xs font-black">MVP</span>
         </div>
 
         <div className="grid grid-cols-3 gap-2 mb-4">
@@ -125,16 +125,35 @@ export default function SajuTestPage() {
         </div>
 
         <div className="rounded-[22px] bg-paper px-4 py-3">
-          <p className="text-primary text-xs font-black mb-1">중요</p>
+          <p className="text-primary text-xs font-black mb-1">계산 방식</p>
           <p className="text-muted text-xs font-bold leading-relaxed">
-            이 화면은 목업 계산기예요. 실제 만세력, 절기, 음력 보정은 아직 적용되지 않았고 입력값에 따라 결과가 바뀌는 테스트용 로직입니다.
+            양력/KST 기준 만세력 MVP예요. 연주는 입춘, 월주는 12절기 경계, 일주는 60갑자 순환, 시주는 태어난 시간으로 계산해요.
           </p>
+        </div>
+      </section>
+
+      <section className="soft-card p-4 mb-5">
+        <div className="flex items-center justify-between mb-3">
+          <div>
+            <p className="text-muted text-xs font-bold">four pillars</p>
+            <h2 className="text-ink font-black text-base mt-1">사주팔자</h2>
+          </div>
+          <span className="sticker px-3 py-1 text-xs font-black text-primary">
+            {result.pillars.day.hanja}
+          </span>
+        </div>
+
+        <div className="grid grid-cols-4 gap-2">
+          <PillarTile label="연주" pillar={result.pillars.year} />
+          <PillarTile label="월주" pillar={result.pillars.month} />
+          <PillarTile label="일주" pillar={result.pillars.day} highlight />
+          <PillarTile label="시주" pillar={result.pillars.hour} />
         </div>
       </section>
 
       <section className="mb-5">
         <div className="flex items-center justify-between mb-3">
-          <h2 className="text-ink font-black text-base">테스트 결과</h2>
+          <h2 className="text-ink font-black text-base">일간 요약</h2>
           <span className="sticker px-3 py-1 text-xs font-black text-primary">
             {result.iljuHanja}
           </span>
@@ -143,7 +162,7 @@ export default function SajuTestPage() {
       </section>
 
       <section className="soft-card p-4">
-        <h2 className="text-ink font-black text-base mb-3">연애 성향 목업</h2>
+        <h2 className="text-ink font-black text-base mb-3">일간 기반 성향</h2>
         <div className="space-y-2">
           {result.loveStyle.map((style) => (
             <div key={style} className="rounded-[20px] bg-white px-4 py-3 text-sm font-bold text-muted">
@@ -152,6 +171,32 @@ export default function SajuTestPage() {
           ))}
         </div>
       </section>
+
+      <section className="soft-card p-4 mt-5">
+        <h2 className="text-ink font-black text-base mb-3">계산 기준</h2>
+        <p className="rounded-[20px] bg-white px-4 py-3 text-xs font-bold leading-relaxed text-muted">
+          {result.basis}
+        </p>
+        <div className="mt-2 space-y-2">
+          {result.notices.map((notice) => (
+            <p key={notice} className="rounded-[20px] bg-paper px-4 py-3 text-xs font-bold leading-relaxed text-muted">
+              {notice}
+            </p>
+          ))}
+        </div>
+      </section>
     </main>
+  );
+}
+
+function PillarTile({ label, pillar, highlight = false }: { label: string; pillar: Pillar | null; highlight?: boolean }) {
+  return (
+    <div className={`rounded-[22px] px-2 py-3 text-center ${highlight ? "bg-primary text-white" : "bg-white text-ink"}`}>
+      <p className={`text-[10px] font-black mb-1 ${highlight ? "text-white/70" : "text-muted"}`}>{label}</p>
+      <p className="text-xl font-black leading-none">{pillar?.hanja ?? "時?"}</p>
+      <p className={`mt-2 min-h-8 text-[10px] font-bold leading-tight ${highlight ? "text-white/75" : "text-muted"}`}>
+        {pillar?.label ?? "시간 미상"}
+      </p>
+    </div>
   );
 }
