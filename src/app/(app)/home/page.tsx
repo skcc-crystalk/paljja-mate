@@ -1,134 +1,190 @@
 import Link from "next/link";
-import { PROFILES, DAILY_FORTUNE, COMPATIBILITY, MY_PROFILE } from "@/lib/mock-data";
+import {
+  PROFILES,
+  DAILY_FORTUNE,
+  MONTHLY_FORTUNE,
+  WEEKLY_MATCHING,
+  FEATURE_LIST,
+  COMPATIBILITY,
+  MY_PROFILE,
+} from "@/lib/mock-data";
 
 const STARS = (n: number) =>
   Array.from({ length: 5 }, (_, i) => (
-    <span key={i} className={i < n ? "text-accent" : "text-paper-dark"}>★</span>
+    <span key={i} className={i < n ? "text-accent" : "text-white/30"} style={{ fontSize: "14px" }}>★</span>
   ));
 
 export default function HomePage() {
-  const todayMatch = PROFILES[1]; // 지민 - 궁합 94점
+  const todayMatch = PROFILES[1];
   const viewers = PROFILES;
 
   return (
-    <main className="w-full max-w-sm mx-auto px-4 pb-6">
-      {/* Top bar */}
+    <main className="w-full max-w-sm mx-auto px-4 pb-6 kitsch-bg min-h-screen">
       <div className="flex items-center justify-between py-5">
-        <span className="text-ink text-xl font-bold tracking-wide">팔자메이트</span>
-        <div className="flex items-center gap-3">
-          <button className="text-2xl">🔔</button>
-          <Link href="/my" className="text-2xl">👤</Link>
+        <div>
+          <span className="gradient-text text-xl font-black tracking-tight">팔자메이트</span>
+          <p className="text-[11px] font-bold text-muted">daily setlog</p>
+        </div>
+        <div className="flex items-center gap-2">
+          <button className="sticker h-9 px-3 text-xs font-black text-primary">알림</button>
+          <Link href="/my" className="sticker h-9 px-3 text-xs font-black text-ink flex items-center">MY</Link>
         </div>
       </div>
 
-      {/* Daily fortune banner */}
-      <div className="bg-secondary rounded-2xl p-4 mb-5 relative overflow-hidden">
-        <div className="absolute top-0 right-0 opacity-10 select-none pointer-events-none">
-          <span className="text-8xl text-white font-bold">運</span>
-        </div>
+      <div className="gradient-card rounded-[30px] p-4 mb-5 text-white relative overflow-hidden shadow-xl shadow-pink-200/50">
+        <div className="absolute -right-3 -top-3 rounded-full bg-white/20 px-5 py-4 text-2xl font-black rotate-12">♡</div>
         <div className="relative z-10">
-          <div className="flex items-center justify-between mb-2">
+          <div className="flex items-start justify-between mb-4">
             <div>
-              <p className="text-white/50 text-xs">{DAILY_FORTUNE.date}</p>
-              <p className="text-accent font-bold">{DAILY_FORTUNE.ilggan}</p>
+              <p className="text-white/55 text-xs font-medium mb-1">{DAILY_FORTUNE.date}</p>
+              <p className="text-accent font-black text-lg">{DAILY_FORTUNE.ilggan}</p>
             </div>
             <div className="text-right">
-              <p className="text-white/50 text-xs mb-0.5">내 연애운</p>
+              <p className="text-white/55 text-xs mb-1">연애운</p>
               <div className="flex">{STARS(DAILY_FORTUNE.score)}</div>
             </div>
           </div>
-          <p className="text-white text-sm leading-relaxed">{DAILY_FORTUNE.message}</p>
+          <p className="text-sm leading-relaxed font-semibold">{DAILY_FORTUNE.message}</p>
         </div>
       </div>
 
-      {/* Today's match */}
+      <div className="soft-card p-4 mb-5">
+        <div className="flex items-start justify-between gap-3 mb-3">
+          <div>
+            <p className="text-muted text-xs font-bold">{WEEKLY_MATCHING.cycle}</p>
+            <h2 className="text-ink text-lg font-black mt-1">{WEEKLY_MATCHING.status}</h2>
+          </div>
+          <span className="tape px-3 py-1 text-xs font-black">D-{WEEKLY_MATCHING.daysToLike}</span>
+        </div>
+        <p className="text-muted text-sm font-bold leading-relaxed mb-3">{WEEKLY_MATCHING.rule}</p>
+        <div className="grid grid-cols-2 gap-2">
+          <div className="rounded-[22px] bg-paper px-3 py-3">
+            <p className="text-muted text-[11px] font-bold">공개일</p>
+            <p className="text-ink text-xs font-black mt-1">{WEEKLY_MATCHING.releaseDate}</p>
+          </div>
+          <div className="rounded-[22px] bg-paper px-3 py-3">
+            <p className="text-muted text-[11px] font-bold">호감 마감</p>
+            <p className="text-ink text-xs font-black mt-1">{WEEKLY_MATCHING.likeDeadline}</p>
+          </div>
+        </div>
+      </div>
+
       <div className="mb-5">
         <div className="flex items-center justify-between mb-3">
-          <h2 className="text-ink font-bold text-base">🔥 오늘의 인연</h2>
-          <Link href="/explore" className="text-primary text-sm">더 보기</Link>
+          <h2 className="text-ink font-black text-base">기능 목록</h2>
+          <Link href="/fortune" className="sticker px-3 py-1.5 text-xs text-primary font-black">운세 보기</Link>
+        </div>
+        <div className="grid grid-cols-2 gap-2">
+          {FEATURE_LIST.map((feature) => (
+            <div key={feature.title} className="rounded-[24px] border border-primary/10 bg-white/90 p-3 shadow-md shadow-pink-100/60">
+              <p className="text-ink text-sm font-black">{feature.title}</p>
+              <p className="text-muted text-xs font-bold mt-1 leading-relaxed">{feature.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="mb-5">
+        <div className="flex items-center justify-between mb-3">
+          <h2 className="text-ink font-black text-base">나와 매칭된 사람</h2>
+          <span className="sticker px-3 py-1.5 text-xs text-primary font-black">목요 매칭</span>
         </div>
 
-        <div className="bg-white rounded-2xl overflow-hidden shadow-sm border border-paper-dark/50">
-          <div className="bg-gradient-to-br from-secondary to-secondary/80 h-32 flex items-center justify-center">
-            <span className="text-6xl">👤</span>
-          </div>
+        <div className="soft-card p-4 relative bg-white/95">
+          <span className="absolute right-4 top-4 rounded-full bg-accent px-3 py-1 text-xs font-black text-ink shadow-md shadow-pink-100 rotate-3">
+            {COMPATIBILITY["2"].score}점
+          </span>
           <div className="p-4">
-            <div className="flex items-start justify-between mb-2">
+            <div className="flex items-start justify-between gap-3 mb-3 pr-16">
               <div>
-                <p className="text-ink font-bold text-lg">{todayMatch.name}</p>
+                <p className="text-ink font-black text-lg">{todayMatch.name}</p>
                 <p className="text-muted text-sm">{todayMatch.age}세 · {todayMatch.location}</p>
               </div>
-              <div className="text-right">
-                <p className="text-muted text-xs mb-0.5">궁합</p>
-                <p className="text-primary font-bold text-lg">{COMPATIBILITY["2"].score}점</p>
-              </div>
             </div>
-            <div className="flex items-center gap-2 mb-3">
-              <span className="text-xs bg-secondary/10 text-secondary px-2 py-0.5 rounded-full font-medium">
-                {todayMatch.iljuHanja} {todayMatch.ilju}
-              </span>
-              <span className="text-xs text-muted">{todayMatch.tagline}</span>
+            <div className="mb-3 flex items-center gap-2 text-xs font-bold text-muted flex-wrap">
+              <span className="sticker px-3 py-1 text-secondary font-black">{todayMatch.iljuHanja}</span>
+              <span>{todayMatch.tagline}</span>
             </div>
             <p className="text-muted text-sm mb-4 line-clamp-2">{todayMatch.bio}</p>
             <div className="flex gap-2">
               <Link
                 href={`/match/${todayMatch.id}`}
-                className="flex-1 py-2.5 rounded-xl border border-primary text-primary text-sm font-medium text-center"
+                className="flex-1 py-3 rounded-[20px] border border-primary/30 bg-white text-primary text-sm font-black text-center active:scale-[0.98] transition-transform"
               >
                 궁합 보기
               </Link>
-              <Link
-                href={`/chat/${todayMatch.id}`}
-                className="flex-1 py-2.5 rounded-xl bg-primary text-white text-sm font-medium text-center"
+              <button
+                type="button"
+                className="flex-1 py-3 rounded-[20px] bg-primary text-white text-sm font-black text-center shadow-lg shadow-pink-200/70 active:scale-[0.98] transition-transform"
               >
-                ♥ 좋아요
-              </Link>
+                호감 표시
+              </button>
             </div>
+            <p className="mt-3 text-center text-xs font-bold text-muted">
+              호감 표시가 성사되면 채팅방이 열려요.
+            </p>
           </div>
         </div>
       </div>
 
-      {/* Who viewed me */}
       <div className="mb-5">
         <div className="flex items-center justify-between mb-3">
-          <h2 className="text-ink font-bold text-base">💫 나를 찾아온 사람</h2>
-          <span className="text-muted text-sm">오늘 {viewers.length}명</span>
+          <h2 className="text-ink font-black text-base">매칭 리스트</h2>
+          <span className="sticker px-3 py-1 text-muted text-xs font-black">이번 주 {viewers.length}명</span>
         </div>
-        <div className="flex gap-3">
+        <div className="space-y-2">
           {viewers.map((p) => (
-            <Link key={p.id} href={`/match/${p.id}`} className="flex flex-col items-center gap-1">
-              <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-secondary to-secondary/70 flex items-center justify-center relative">
-                <span className="text-2xl">👤</span>
-                <span className="absolute -top-1 -right-1 bg-primary text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">
-                  {COMPATIBILITY[p.id]?.score ?? "--"}
-                </span>
+            <Link key={p.id} href={`/match/${p.id}`} className="soft-card flex items-center justify-between gap-3 p-3 shadow-none">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="gradient-card h-12 w-12 rounded-[18px] flex items-center justify-center text-white text-sm font-black shrink-0">
+                  {p.name.slice(0, 1)}
+                </div>
+                <div className="min-w-0">
+                  <p className="text-ink text-sm font-black">{p.name} · {p.age}세</p>
+                  <p className="text-muted text-xs font-bold truncate">{p.tagline}</p>
+                </div>
               </div>
-              <span className="text-xs text-ink font-medium">{p.name}</span>
+              <span className="rounded-full bg-accent px-3 py-1 text-xs font-black text-ink shrink-0">
+                {COMPATIBILITY[p.id]?.score ?? "--"}점
+              </span>
             </Link>
           ))}
-          <div className="flex flex-col items-center gap-1">
-            <div className="w-14 h-14 rounded-2xl bg-paper-dark flex items-center justify-center">
-              <span className="text-muted text-sm font-bold">+5</span>
-            </div>
-            <span className="text-xs text-muted">더보기</span>
-          </div>
         </div>
       </div>
 
-      {/* Saju insight */}
-      <div className="bg-white rounded-2xl p-4 border border-paper-dark/50">
-        <div className="flex items-center gap-2 mb-2">
-          <span>📌</span>
-          <h3 className="text-ink font-bold text-sm">이번 달 사주 한마디</h3>
+      <div className="mb-5">
+        <div className="flex items-center justify-between mb-3">
+          <h2 className="text-ink font-black text-base">나를 본 사람</h2>
+          <span className="sticker px-3 py-1 text-muted text-xs font-black">오늘 {viewers.length}명</span>
         </div>
-        <p className="text-muted text-sm leading-relaxed">{DAILY_FORTUNE.loveMessage}</p>
-        <div className="mt-3 pt-3 border-t border-paper-dark flex items-center gap-2">
-          <span className="text-xs bg-primary/10 text-primary px-2 py-0.5 rounded-full">
-            {MY_PROFILE.iljuHanja} {MY_PROFILE.ilju}
-          </span>
-          <span className="text-xs text-muted">내 일주 기준</span>
+        <div className="grid grid-cols-4 gap-2">
+          {viewers.map((p) => (
+            <Link key={p.id} href={`/match/${p.id}`} className="rounded-[22px] border border-primary/10 bg-white px-2 py-3 text-center shadow-md shadow-pink-100/60">
+              <span className="mx-auto mb-1 block w-fit rounded-full bg-paper-dark px-2 py-0.5 text-xs text-primary font-black">{COMPATIBILITY[p.id]?.score ?? "--"}</span>
+              <span className="block text-xs text-ink font-bold truncate">{p.name}</span>
+            </Link>
+          ))}
         </div>
       </div>
+
+      <div className="soft-card p-4 mb-5">
+        <div className="flex items-center justify-between mb-2">
+          <h3 className="text-ink font-black text-sm">내 사주 한마디</h3>
+          <span className="sticker px-3 py-1 text-xs text-primary font-black">
+            {MY_PROFILE.iljuHanja} {MY_PROFILE.ilju}
+          </span>
+        </div>
+        <p className="text-muted text-sm leading-relaxed">{DAILY_FORTUNE.loveMessage}</p>
+      </div>
+
+      <Link href="/fortune" className="soft-card block p-4 mb-5">
+        <div className="flex items-center justify-between mb-2">
+          <h3 className="text-ink font-black text-sm">이번 달 사주</h3>
+          <span className="tape px-3 py-1 text-xs font-black">{MONTHLY_FORTUNE.month}</span>
+        </div>
+        <p className="text-primary text-sm font-black mb-1">{MONTHLY_FORTUNE.title}</p>
+        <p className="text-muted text-sm leading-relaxed">{MONTHLY_FORTUNE.summary}</p>
+      </Link>
     </main>
   );
 }

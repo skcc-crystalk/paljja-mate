@@ -172,6 +172,36 @@ export const DAILY_FORTUNE = {
   loveMessage: "목(木)의 기운이 강해져 새로운 만남에 열린 시기입니다.",
 };
 
+export const WEEKLY_MATCHING = {
+  cycle: "매주 목요일",
+  releaseDate: "2026년 6월 25일 (목)",
+  likeDeadline: "2026년 6월 28일 (일) 23:59",
+  daysToLike: 3,
+  status: "이번 주 매칭 공개",
+  rule: "공개 후 3일 안에 호감 표시를 해야 채팅이 만들어져요.",
+  nextRelease: "다음 매칭은 2026년 7월 2일 (목)에 열려요.",
+};
+
+export const MONTHLY_FORTUNE = {
+  month: "2026년 6월",
+  title: "말랑한 시작운",
+  summary: "새로운 관계를 가볍게 열어두면 좋은 달이에요. 오래 고민하기보다 작은 대화부터 시작해보세요.",
+  lovePoint: "대화 결이 맞는 사람에게 끌리기 쉬워요.",
+  carePoint: "상대 반응을 너무 빨리 해석하면 흐름이 끊길 수 있어요.",
+  lucky: {
+    color: "라임 옐로",
+    place: "햇빛 드는 카페",
+    topic: "요즘 저장한 노래",
+  },
+};
+
+export const FEATURE_LIST = [
+  { title: "내 사주", description: "일주와 오행으로 내 연애 성향 보기" },
+  { title: "일일 운세", description: "오늘의 만남운과 먼저 건넬 말 확인" },
+  { title: "이번 달 사주", description: "이번 달 연애 흐름과 조심할 점 보기" },
+  { title: "목요 매칭", description: "매주 목요일 1번 공개, 3일 안에 호감 표시" },
+];
+
 export const OHAENG_COLORS: Record<keyof Ohaeng, string> = {
   wood: "#4A7C59",
   fire: "#C84B31",

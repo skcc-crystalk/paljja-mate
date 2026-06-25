@@ -34,7 +34,7 @@ export default function ChatRoomPage({ params }: { params: Promise<{ id: string 
   };
 
   return (
-    <main className="w-full max-w-sm mx-auto flex flex-col h-screen">
+    <main className="w-full max-w-sm mx-auto flex flex-col h-[calc(100vh-5rem)]">
       {/* Header */}
       <div className="flex items-center gap-3 px-4 py-3 border-b border-paper-dark flex-shrink-0 bg-white">
         <Link href="/chat" className="text-muted text-lg">←</Link>

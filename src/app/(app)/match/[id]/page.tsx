@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { PROFILES, COMPATIBILITY, MY_PROFILE } from "@/lib/mock-data";
+import { PROFILES, COMPATIBILITY, MY_PROFILE, WEEKLY_MATCHING } from "@/lib/mock-data";
+import OhaengBar from "@/components/OhaengBar";
 
 const COLOR_MAP = {
-  green: "text-green-600 bg-green-50 border-green-200",
-  yellow: "text-yellow-600 bg-yellow-50 border-yellow-200",
-  red: "text-red-600 bg-red-50 border-red-200",
+  green: "text-green-700 bg-green-50 border-green-100",
+  yellow: "text-yellow-700 bg-yellow-50 border-yellow-100",
+  red: "text-red-700 bg-red-50 border-red-100",
 };
 
 export default async function MatchPage({ params }: { params: Promise<{ id: string }> }) {
@@ -15,117 +16,125 @@ export default async function MatchPage({ params }: { params: Promise<{ id: stri
 
   if (!profile || !compat) notFound();
 
-  const scoreColor =
-    compat.score >= 85 ? "text-green-500" : compat.score >= 70 ? "text-yellow-500" : "text-red-500";
-
   return (
-    <main className="w-full max-w-sm mx-auto">
-      {/* Header */}
-      <div className="flex items-center gap-3 px-5 py-4 border-b border-paper-dark">
-        <Link href="/explore" className="text-muted text-sm">←</Link>
-        <h1 className="text-ink font-bold">궁합 리포트</h1>
+    <main className="w-full max-w-sm mx-auto px-4 pb-6 kitsch-bg min-h-screen">
+      <div className="flex items-center justify-between py-5">
+        <Link href="/home" className="sticker px-3 py-2 text-xs font-black text-muted">← 홈</Link>
+        <h1 className="gradient-text text-xl font-black">매칭 카드</h1>
       </div>
 
-      <div className="px-5 py-6 space-y-6">
-        {/* Score hero */}
-        <div className="flex items-center justify-center gap-4">
-          {/* Me */}
-          <div className="flex flex-col items-center gap-1">
-            <div className="w-16 h-16 rounded-2xl bg-secondary flex items-center justify-center">
-              <span className="text-3xl">👤</span>
-            </div>
-            <span className="text-xs text-muted">{MY_PROFILE.iljuHanja}</span>
+      <section className="overflow-hidden rounded-[34px] bg-white shadow-xl shadow-pink-200/60 mb-5">
+        <div className="relative h-80 gradient-main flex items-end">
+          <div className="absolute left-5 top-5 rounded-full bg-white/25 px-3 py-1 text-xs font-black text-white rotate-[-4deg]">
+            matched
           </div>
-
-          {/* Score */}
-          <div className="flex flex-col items-center gap-1">
-            <div className={`text-4xl font-bold ${scoreColor}`}>{compat.score}</div>
-            <div className="text-muted text-xs">궁합 점수</div>
-            <div className="flex">
-              {Array.from({ length: 5 }, (_, i) => (
-                <span key={i} className={i < Math.round(compat.score / 20) ? "text-accent text-sm" : "text-paper-dark text-sm"}>★</span>
-              ))}
-            </div>
+          <div className="absolute right-5 top-5 rounded-[22px] bg-white/90 px-4 py-3 shadow-lg shadow-pink-200/70 rotate-3">
+            <p className="text-[10px] text-muted font-black">궁합</p>
+            <p className="text-primary text-3xl font-black leading-none">{compat.score}</p>
           </div>
-
-          {/* Partner */}
-          <div className="flex flex-col items-center gap-1">
-            <div className="w-16 h-16 rounded-2xl bg-secondary flex items-center justify-center">
-              <span className="text-3xl">👤</span>
+          <div className="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent" />
+          <div className="relative z-10 p-5 text-white">
+            <p className="text-3xl font-black">{profile.name}</p>
+            <p className="text-white/85 text-sm font-bold mt-1">{profile.age}세 · {profile.location}</p>
+            <div className="mt-3 flex items-center gap-2">
+              <span className="rounded-full bg-white/20 px-3 py-1 text-xs font-black">{profile.iljuHanja}</span>
+              <span className="text-sm font-bold">{profile.tagline}</span>
             </div>
-            <span className="text-xs text-muted">{profile.iljuHanja}</span>
           </div>
         </div>
 
-        {/* Summary */}
-        <div className={`rounded-xl border p-4 ${COLOR_MAP[compat.summaryColor]}`}>
-          <p className="text-sm font-medium">{compat.summary}</p>
-        </div>
+        <div className="p-4">
+          <div className={`rounded-[24px] border p-4 mb-4 ${COLOR_MAP[compat.summaryColor]}`}>
+            <p className="text-sm font-bold leading-relaxed">{compat.summary}</p>
+          </div>
 
-        {/* Detail scores */}
-        <div className="bg-white rounded-2xl p-4 shadow-sm border border-paper-dark/50">
-          <h3 className="text-ink font-bold mb-4">궁합 세부 분석</h3>
-          <div className="space-y-3">
-            {compat.detail.map(({ label, score }) => (
-              <div key={label}>
-                <div className="flex justify-between text-sm mb-1">
-                  <span className="text-ink">{label}</span>
-                  <span className="text-primary font-bold">{score}%</span>
-                </div>
-                <div className="h-2 bg-paper-dark rounded-full overflow-hidden">
-                  <div
-                    className="h-full bg-primary rounded-full transition-all duration-700"
-                    style={{ width: `${score}%` }}
-                  />
-                </div>
+          <div className="mb-4">
+            <div className="flex items-center justify-between mb-2">
+              <h2 className="text-ink text-sm font-black">상대 오행</h2>
+              <span className="sticker px-3 py-1 text-xs font-black text-secondary">{profile.ilju}</span>
+            </div>
+            <OhaengBar ohaeng={profile.ohaeng} />
+          </div>
+
+          <div className="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              className="rounded-[22px] bg-primary py-3 text-center text-sm font-black text-white shadow-lg shadow-pink-200/80"
+            >
+              호감 표시
+            </button>
+            <Link
+              href="/home"
+              className="rounded-[22px] border border-primary/20 bg-white py-3 text-center text-sm font-black text-primary"
+            >
+              나중에 보기
+            </Link>
+          </div>
+          <div className="mt-3 rounded-[22px] bg-paper px-4 py-3">
+            <p className="text-primary text-xs font-black mb-1">{WEEKLY_MATCHING.cycle} 매칭 규칙</p>
+            <p className="text-muted text-xs font-bold leading-relaxed">
+              {WEEKLY_MATCHING.rule} 마감은 {WEEKLY_MATCHING.likeDeadline}까지예요.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="soft-card p-4 mb-5">
+        <div className="flex items-center justify-between mb-4">
+          <h2 className="text-ink font-black">궁합 세부 분석</h2>
+          <span className="tape px-3 py-1 text-xs font-black">with {MY_PROFILE.iljuHanja}</span>
+        </div>
+        <div className="space-y-3">
+          {compat.detail.map(({ label, score }) => (
+            <div key={label}>
+              <div className="flex justify-between text-sm mb-1">
+                <span className="text-ink font-bold">{label}</span>
+                <span className="text-primary font-black">{score}%</span>
               </div>
-            ))}
-          </div>
+              <div className="h-2.5 bg-paper-dark/70 rounded-full overflow-hidden">
+                <div
+                  className="h-full bg-primary rounded-full transition-all duration-700"
+                  style={{ width: `${score}%` }}
+                />
+              </div>
+            </div>
+          ))}
         </div>
+      </section>
 
-        {/* Good points */}
-        <div className="bg-white rounded-2xl p-4 shadow-sm border border-paper-dark/50">
-          <h3 className="text-ink font-bold mb-3">✅ 잘 맞는 점</h3>
+      <section className="grid grid-cols-1 gap-3 mb-5">
+        <div className="soft-card p-4">
+          <h3 className="text-ink font-black mb-3">잘 맞는 점</h3>
           <ul className="space-y-2">
-            {compat.goodPoints.map((p, i) => (
-              <li key={i} className="flex items-start gap-2 text-sm text-ink/80">
-                <span className="text-green-500 mt-0.5 flex-shrink-0">•</span>
+            {compat.goodPoints.map((p) => (
+              <li key={p} className="text-sm text-muted font-bold leading-relaxed">
+                <span className="text-primary mr-1">♡</span>
                 {p}
               </li>
             ))}
           </ul>
         </div>
 
-        {/* Care points */}
-        <div className="bg-white rounded-2xl p-4 shadow-sm border border-paper-dark/50">
-          <h3 className="text-ink font-bold mb-3">⚠️ 주의할 점</h3>
+        <div className="soft-card p-4">
+          <h3 className="text-ink font-black mb-3">조심할 점</h3>
           <ul className="space-y-2">
-            {compat.carePoints.map((p, i) => (
-              <li key={i} className="flex items-start gap-2 text-sm text-ink/80">
-                <span className="text-yellow-500 mt-0.5 flex-shrink-0">•</span>
+            {compat.carePoints.map((p) => (
+              <li key={p} className="text-sm text-muted font-bold leading-relaxed">
+                <span className="text-secondary mr-1">✦</span>
                 {p}
               </li>
             ))}
           </ul>
         </div>
+      </section>
 
-        {/* Icebreaker */}
-        <div className="bg-primary/5 border border-primary/20 rounded-2xl p-4">
-          <div className="flex items-center gap-2 mb-2">
-            <span>💬</span>
-            <h3 className="text-ink font-bold text-sm">AI 추천 대화 주제</h3>
-          </div>
-          <p className="text-ink/80 text-sm italic">"{compat.icebreaker}"</p>
+      <section className="soft-card p-4">
+        <div className="flex items-center justify-between mb-2">
+          <h3 className="text-ink font-black text-sm">추천 대화 주제</h3>
+          <span className="sticker px-3 py-1 text-xs font-black text-primary">AI pick</span>
         </div>
-
-        {/* CTA */}
-        <Link
-          href={`/chat/${id}`}
-          className="w-full py-4 rounded-2xl font-bold text-base bg-primary text-white text-center block"
-        >
-          {profile.name}님에게 말 걸기 →
-        </Link>
-      </div>
+        <p className="text-muted text-sm font-bold leading-relaxed">&quot;{compat.icebreaker}&quot;</p>
+      </section>
     </main>
   );
 }

@@ -2,81 +2,58 @@ import Link from "next/link";
 
 export default function LandingPage() {
   return (
-    <main className="min-h-screen bg-secondary flex flex-col items-center justify-center px-6 relative overflow-hidden">
-      {/* Decorative background chars */}
-      <div className="absolute inset-0 select-none pointer-events-none opacity-5">
-        <span className="absolute top-10 left-8 text-8xl text-white font-bold">八</span>
-        <span className="absolute top-24 right-6 text-6xl text-accent font-bold">字</span>
-        <span className="absolute bottom-32 left-4 text-5xl text-white font-bold">緣</span>
-        <span className="absolute bottom-16 right-10 text-7xl text-accent font-bold">命</span>
-        <span className="absolute top-1/2 left-2 text-4xl text-white font-bold">運</span>
-        <span className="absolute top-1/3 right-2 text-5xl text-white font-bold">分</span>
+    <main className="min-h-screen gradient-main flex flex-col items-center justify-center px-5 relative overflow-hidden">
+      <div className="absolute inset-0 select-none pointer-events-none text-white/30">
+        <span className="absolute left-7 top-12 text-5xl float">✦</span>
+        <span className="absolute right-8 top-24 text-4xl float" style={{ animationDelay: "0.4s" }}>♡</span>
+        <span className="absolute bottom-24 left-10 text-4xl float" style={{ animationDelay: "0.8s" }}>☆</span>
       </div>
 
-      <div className="relative z-10 w-full max-w-sm flex flex-col items-center gap-8">
-        {/* Logo */}
-        <div className="text-center">
-          <div className="text-accent text-4xl font-bold tracking-widest mb-2">팔자메이트</div>
-          <div className="text-white/40 text-xs tracking-widest">PALJJA MATE</div>
-        </div>
-
-        {/* Saju symbols */}
-        <div className="flex gap-3">
-          {["甲", "乙", "丙", "丁"].map((char) => (
-            <div
-              key={char}
-              className="w-12 h-12 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center text-accent text-lg font-bold"
-            >
-              {char}
-            </div>
-          ))}
-        </div>
-
-        {/* Headline */}
-        <div className="text-center space-y-2">
-          <h1 className="text-white text-2xl font-bold leading-tight">
-            외모 말고 운명으로
-            <br />
-            만나는 소개팅
+      <div className="relative z-10 w-full max-w-sm">
+        <div className="mb-8">
+          <span className="tape inline-flex px-4 py-2 text-xs font-black mb-4 -rotate-2">
+            오늘의 궁합 로그
+          </span>
+          <h1 className="text-white text-5xl font-black tracking-tight leading-none drop-shadow-sm">
+            팔자<span className="text-accent">메이트</span>
           </h1>
-          <p className="text-white/50 text-sm leading-relaxed">
-            사주팔자 궁합으로 진짜 잘 맞는
-            <br />
-            인연을 찾아드려요
+          <p className="text-white/85 text-lg font-black mt-5 leading-snug">
+            말랑하게 보고, 가볍게 이어지는 사주 매칭.
           </p>
         </div>
 
-        {/* CTAs */}
+        <div className="soft-card p-3 mb-7 rotate-[-1deg]">
+          <div className="grid grid-cols-3 gap-2">
+            {["사주", "취향", "대화"].map((item) => (
+              <div key={item} className="rounded-2xl bg-paper px-3 py-3 text-center text-sm font-black text-ink">
+                {item}
+              </div>
+            ))}
+          </div>
+          <p className="px-2 pt-3 text-sm font-bold text-muted">
+            스티커처럼 저장하고 싶은 오늘의 인연만 골라요.
+          </p>
+        </div>
+
         <div className="w-full space-y-3">
           <Link
             href="/signup/info"
-            className="w-full flex items-center justify-center gap-3 bg-accent text-ink font-bold py-4 rounded-2xl text-base"
+            className="gradient-accent w-full flex items-center justify-center rounded-[24px] text-ink font-black py-4 text-base shadow-lg shadow-pink-300/25 active:scale-[0.98] transition-transform"
           >
-            <span className="text-xl">💛</span>
-            카카오로 시작하기
+            3분 만에 시작하기
           </Link>
           <Link
-            href="/signup/info"
-            className="w-full flex items-center justify-center gap-3 bg-white/10 border border-white/20 text-white font-medium py-4 rounded-2xl text-base"
+            href="/login"
+            className="w-full flex items-center justify-center rounded-[24px] border border-white/35 bg-white/20 text-white font-black py-4 text-base backdrop-blur active:scale-[0.98] transition-transform"
           >
-            <span className="text-xl">🔵</span>
-            구글로 시작하기
+            이미 계정 있어요
           </Link>
         </div>
 
-        {/* Login link */}
-        <p className="text-white/40 text-sm">
-          이미 계정이 있으신가요?{" "}
-          <Link href="/login" className="text-accent underline">
-            로그인
-          </Link>
-        </p>
-
-        {/* Bottom links */}
-        <div className="flex gap-6 text-white/30 text-xs">
-          <Link href="#" className="hover:text-white/60 transition-colors">서비스 소개</Link>
-          <Link href="#" className="hover:text-white/60 transition-colors">궁합이란?</Link>
-          <Link href="#" className="hover:text-white/60 transition-colors">이용약관</Link>
+        <div className="mt-8 flex items-center justify-between rounded-full bg-white/15 px-5 py-3 text-xs font-bold text-white/70 backdrop-blur">
+          <Link href="#" className="hover:text-white transition-colors">서비스</Link>
+          <Link href="#" className="hover:text-white transition-colors">궁합</Link>
+          <Link href="#" className="hover:text-white transition-colors">약관</Link>
         </div>
       </div>
     </main>

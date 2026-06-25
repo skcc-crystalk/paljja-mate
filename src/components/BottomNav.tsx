@@ -4,30 +4,30 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const NAV = [
-  { href: "/home", label: "홈", icon: "🏠" },
-  { href: "/explore", label: "탐색", icon: "🔍" },
-  { href: "/chat", label: "채팅", icon: "💬" },
-  { href: "/my", label: "나", icon: "👤" },
+  { href: "/home", label: "홈", icon: "♡" },
+  { href: "/fortune", label: "운세", icon: "✦" },
+  { href: "/chat", label: "채팅", icon: "…" },
+  { href: "/my", label: "나", icon: "☆" },
 ];
 
 export default function BottomNav() {
   const pathname = usePathname();
 
   return (
-    <nav className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-sm bg-white border-t border-paper-dark safe-bottom z-50">
-      <div className="flex">
+    <nav className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-sm safe-bottom z-50 px-3 pb-2">
+      <div className="grid grid-cols-4 rounded-[28px] border border-white/70 bg-white/85 px-2 py-2 shadow-xl shadow-pink-100/80 backdrop-blur-xl">
         {NAV.map(({ href, label, icon }) => {
           const active = pathname.startsWith(href);
           return (
             <Link
               key={href}
               href={href}
-              className={`flex-1 flex flex-col items-center py-3 gap-0.5 transition-colors ${
-                active ? "text-primary" : "text-muted"
+              className={`relative flex flex-col items-center justify-center gap-0.5 rounded-[20px] py-2 text-[11px] font-black transition-all ${
+                active ? "bg-primary text-white shadow-lg shadow-pink-200/70" : "text-muted"
               }`}
             >
-              <span className="text-xl">{icon}</span>
-              <span className="text-[10px] font-medium">{label}</span>
+              <span className="text-sm leading-none">{icon}</span>
+              <span>{label}</span>
             </Link>
           );
         })}
