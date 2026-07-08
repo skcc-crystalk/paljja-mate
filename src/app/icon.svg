@@ -1,0 +1,23 @@
+<svg width="32" height="32" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FF6EA9" />
+      <stop offset="1" stop-color="#8B7CFF" />
+    </linearGradient>
+  </defs>
+
+  <circle cx="50" cy="50" r="48" fill="url(#bg)" />
+
+  <!-- 오행 다섯 원소를 상징하는 링 -->
+  <circle cx="50" cy="12" r="6" fill="#00C897" />
+  <circle cx="83.6" cy="31" r="6" fill="#FF4757" />
+  <circle cx="83.6" cy="69" r="6" fill="#FFA502" />
+  <circle cx="16.4" cy="69" r="6" fill="#A29BFE" />
+  <circle cx="16.4" cy="31" r="6" fill="#4ECDC4" />
+
+  <!-- 매칭(연)을 상징하는 하트 -->
+  <path
+    d="M50 66C50 66 27 52.5 27 37.5C27 29 33.5 23 41 23C45.5 23 49 25.5 50 29C51 25.5 54.5 23 59 23C66.5 23 73 29 73 37.5C73 52.5 50 66 50 66Z"
+    fill="#FFF7FB"
+  />
+</svg>
